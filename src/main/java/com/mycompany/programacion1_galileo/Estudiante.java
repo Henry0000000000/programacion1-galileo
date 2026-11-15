@@ -1,51 +1,24 @@
 package com.mycompany.programacion1_galileo;
 
-public class Estudiante {
+public class Estudiante extends Persona {
     
     private static int contadorEstudiantes = 0;
 
-    private String dni;
-    private String nombreCompleto;
     private String carrera;
     private boolean becado;
     
     //Constructorpor defecto
     public Estudiante() {
+        super();
         contadorEstudiantes++;
     }
     
     //Constructor parametrizado
     public Estudiante(String dni, String nombreCompleto, String carrera, boolean becado) {
-        setDni(dni);
-        this.nombreCompleto = nombreCompleto;
-        this.carrera = carrera;
+        super(dni, nombreCompleto);
+        setCarrera(carrera);
         this.becado = becado;
         contadorEstudiantes++;
-    }
-    
-    //setters y getters
-    public String getDni() {
-        return dni;
-    }
-    
-    public void setDni(String dni) {
-        if (dni !=null && dni.length() == 8) {
-            this.dni = dni;
-        } else {
-            this.dni = "";
-        }
-    }
-    
-    public String getNombreCompleto() { 
-        return nombreCompleto;
-    }
-    
-    public void setNombreCompleto(String nombreCompleto) {
-        if (nombreCompleto != null) {
-            this.nombreCompleto = nombreCompleto;
-        } else {
-            this.nombreCompleto = "Sin nombre";
-        }
     }
     
     public String getCarrera() {
@@ -81,8 +54,7 @@ public class Estudiante {
     }
     
     public void mostrarInfo() {
-        System.out.println("Nombres del estudiante: " + getNombreCompleto());
-        System.out.println("Dni del estudiante: " + getDni());
+        super.mostrarDatos();
         System.out.println("Carrera del estudiante: " + getCarrera());
         System.out.println("El estudiante es becado?: " + getBecado());
     }

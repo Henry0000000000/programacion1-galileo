@@ -1,21 +1,17 @@
 package com.mycompany.programacion1_galileo;
-public class Docente {
+public class Docente extends Persona {
     private static int contadorDocentes = 0;
-    private String dni;
-    private String nombreCompleto;
     private String telefono;
     //private List<Asignatura> asignaturaDicta;
     
     public Docente(){
-        dni = "Sin DNI";
-        nombreCompleto = "Sin nombre";
+        super();
         telefono = "Sin telefono";
         contadorDocentes++;
     }
     
     public Docente(String dni){
-        setDni(dni);
-        nombreCompleto = "Sin nombre";
+        super(dni, "Sin nombres");
         telefono = "Sin telefono";
         contadorDocentes++;
     }
@@ -34,20 +30,6 @@ public class Docente {
         contadorDocentes++;
     }
 
-    public void setDni(String dni) {
-        if(dni.length() == 8)
-            this.dni = dni;
-        else
-            throw new IllegalArgumentException("Error. Ingrese los 8 numeros del DNI.");     
-    }
-
-    public void setNombreCompleto(String nombreCompleto) {
-        if(nombreCompleto != null)
-            this.nombreCompleto = nombreCompleto;
-        else
-            throw new IllegalArgumentException("Error. Ingrese un nombre.");  
-    }
-
     public void setTelefono(String telefono) {
         if(telefono.length() == 9 && telefono.startsWith("9"))
             this.telefono = telefono;
@@ -55,21 +37,12 @@ public class Docente {
             throw new IllegalArgumentException("Error. El telefon debe tener 9 numeros y empezar con 9."); 
     }
 
-    public String getDni() {
-        return dni;
-    }
-
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
-
     public String getTelefono() {
         return telefono;
     }
     
     public void mostrarInfo() {
-        System.out.println("Nombre completo del docente: " + getNombreCompleto());
-        System.out.println("DNI del docente: " + getDni());
+        super.mostrarDatos();
         System.out.println("Telefono del docente: " + getTelefono());
     }
 }
