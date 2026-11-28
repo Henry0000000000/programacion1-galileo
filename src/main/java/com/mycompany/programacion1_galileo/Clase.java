@@ -1,18 +1,23 @@
 package com.mycompany.programacion1_galileo;
+import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalTime;
-
 public class Clase {
     private String codigoClase;
     private LocalTime horaInicio;
     private int duracion;
     private String dia;
+    private LocalDate fecha;
     private Asignatura asignatura;
     private final Ciclo ciclo;
-    private Docente docenteAsignado;
     private Aula aula;
+    private Docente docenteAsignado;
     
-    
-    Clase(String codigoClase, Ciclo ciclo){
+    private boolean asistenciaDocente;
+    private LocalTime horaLlegada;
+    private LocalTime horaSalida;
+        
+    public Clase(String codigoClase, Ciclo ciclo){
         setCodigoClase(codigoClase);
         duracion = 0;
         dia = "Sin dia.";
@@ -20,26 +25,33 @@ public class Clase {
         this.ciclo = ciclo;
     }
     
-    Clase(String codigoClase, LocalTime horaInicio, int duracion, String dia, Asignatura asignatura, Ciclo ciclo){
+    public Clase(String codigoClase, LocalTime horaInicio, int duracion, String dia, LocalDate fecha, Asignatura asignatura, Aula aula, Ciclo ciclo, Docente docenteAsignado){
         setCodigoClase(codigoClase);
         setHoraInicio(horaInicio);
         setDuracion(duracion);
         setDia(dia);
+        setFecha(fecha);
         setAsignatura(asignatura);
-        this.ciclo = ciclo;
-    }
-    
-    Clase(String codigoClase, LocalTime horaInicio, int duracion, String dia, Asignatura asignatura, Docente docenteAsignado, Aula aula, Ciclo ciclo){
-        setCodigoClase(codigoClase);
-        setHoraInicio(horaInicio);
-        setDuracion(duracion);
-        setDia(dia);
-        setAsignatura(asignatura);
-        setDocenteAsignado(docenteAsignado);
         setAula(aula);
         this.ciclo = ciclo;
+        setDocenteAsignado(docenteAsignado);
     }
-
+    
+    public Clase(String codigoClase, LocalTime horaInicio, int duracion, String dia, LocalDate fecha, Asignatura asignatura, Aula aula, Ciclo ciclo, Docente docenteAsignado, boolean asistenciaDocente, LocalTime horaLlegada, LocalTime horaSalida){
+        setCodigoClase(codigoClase);
+        setHoraInicio(horaInicio);
+        setDuracion(duracion);
+        setDia(dia);
+        setFecha(fecha);
+        setAsignatura(asignatura);
+        setAula(aula);
+        this.ciclo = ciclo;
+        setDocenteAsignado(docenteAsignado);     
+        setHoraLlegada(horaLlegada);
+        setHoraSalida(horaSalida);
+        setAsistenciaDocente(asistenciaDocente);
+    }
+    
     public void setCodigoClase(String codigoClase) {
         if(codigoClase != null)
             this.codigoClase = codigoClase;
@@ -66,6 +78,13 @@ public class Clase {
             this.dia = dia;
         else
             throw new IllegalArgumentException("Error. Ingrese un dia correcto.");
+    }
+
+    public void setFecha(LocalDate fecha) {
+        if(fecha != null)
+            this.fecha = fecha;
+        else
+            throw new IllegalArgumentException("Error. Ingrese un fecha correcta.");
     }
 
     public void setAsignatura(Asignatura asignatura) {
@@ -99,6 +118,38 @@ public class Clase {
             anterior.quitarClase(this);
         }
     }
+
+    public void setAsistenciaDocente(boolean asistenciaDocente) {
+        if(asistenciaDocente && horaLlegada == null)
+            throw new IllegalArgumentException("Error. Ingrese true o false.");
+        else
+            this.asistenciaDocente = asistenciaDocente;
+    }
+    
+    public void setHoraLlegada(LocalTime horaLlegada) {
+        if(horaLlegada != null){
+            this.horaLlegada = horaLlegada;
+        }
+        else
+            throw new IllegalArgumentException("Error. Ingrese una hora valida");
+    }
+
+    public void setHoraSalida(LocalTime horaSalida) {
+        if(horaSalida != null){
+            this.horaSalida = horaSalida;
+            //actualizarHorasCumplidas();
+        }
+        else
+            throw new IllegalArgumentException("Error. Ingrese una hora valida");
+    }
+
+    public LocalTime getHoraLlegada() {
+        return horaLlegada;
+    }
+
+    public LocalTime getHoraSalida() {
+        return horaSalida;
+    }
     
     public String getCodigoClase() {
         return codigoClase;
@@ -127,25 +178,30 @@ public class Clase {
     public Docente getDocenteAsignado() {
         return docenteAsignado;
     }
-
+    
+    public boolean getAsistenciaDocente() {
+        return asistenciaDocente;
+    }  
+    
     public Ciclo getCiclo() {
         return ciclo;
     }
     
-    public void Recuperacion(String dia){
+    public void recuperacion(String dia){
         setDia(dia);
         System.out.println("DATOS DE LA RECUPERACION DE CLASE:");
         mostrarInfo();
     }
     
-    public void Recuperacion(LocalTime horaInicio){
+    public void recuperacion(LocalTime horaInicio){
         setHoraInicio(horaInicio);
         System.out.println("DATOS DE LA RECUPERACION DE CLASE:");
         mostrarInfo();
     }
     
-    public void Recuperacion(String dia, LocalTime horaInicio){
+    public void recuperacion(String dia, LocalDate fecha, LocalTime horaInicio){
         setDia(dia);
+        setFecha(fecha);
         setHoraInicio(horaInicio);
         System.out.println("DATOS DE LA RECUPERACION DE CLASE:");
         mostrarInfo();
@@ -176,13 +232,35 @@ public class Clase {
         }
     }
     
+    public void docenteAsistio(LocalTime horaLlegada, LocalTime horaSalida){
+        setHoraLlegada(horaLlegada);
+        setHoraSalida(horaSalida);
+        setAsistenciaDocente(true);
+    }
+    
+    public void docenteNoAsistio(){
+        horaLlegada = null;
+        horaSalida = null;
+        setAsistenciaDocente(false);
+    }
+    
+    public int horasDictadasDocente() {
+        if (!asistenciaDocente || horaLlegada == null || horaSalida == null) {
+            return 0;
+        }
+        return (int)Duration.between(horaLlegada, horaSalida).plusMinutes(15).toHours();
+    }
+    
     public void mostrarInfo() {
        System.out.println("Codigo de la clase: " + getCodigoClase());
         System.out.println("Hora de inicio: " + (horaInicio != null ? horaInicio : "Sin hora"));
         System.out.println("Duracion: " + getDuracion());
         System.out.println("Dia de la clase: " + getDia());
-        System.out.println("Asignatura: " + getAsignatura());
+        System.out.println("Fecha: " + (fecha != null ? fecha : "Sin fecha"));
+        System.out.println("Asignatura: " + (asignatura != null ? asignatura.getNombreAsignatura() : "Sin asignatura"));
         System.out.println("Docente: " + (docenteAsignado != null ? docenteAsignado.getNombreCompleto() : "Sin docente"));
         System.out.println("Aula: " + (aula != null ? aula.getCodigoAula() : "Sin aula"));
+        if (asistenciaDocente)
+            System.out.println("Llegada: " + horaLlegada + " | Salida: " + horaSalida);
     }
 }

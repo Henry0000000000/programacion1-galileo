@@ -46,8 +46,11 @@ public class Docente extends Persona {
         return Collections.unmodifiableList(asignaturas);
     }
     
-    public List<Clase> getClases() {
-        return Collections.unmodifiableList(clases);
+    public void mostrarAsignaturasDocente() {
+        System.out.println("Asignaturas que domina " + getNombreCompleto() + ":");
+        for (Asignatura a : asignaturas) {
+            System.out.println("- " + a.getNombreAsignatura());
+        }
     }
     
     public void agregarAsignatura(Asignatura asignatura) {
@@ -81,11 +84,70 @@ public class Docente extends Persona {
             clase.retirarDocente();
         }
     }
+    
+    public List<Clase> getClases() {
+        return Collections.unmodifiableList(clases);
+    }
 
+    public List<Clase> getClasesAsistidas() {
+        List<Clase> asistidas = new ArrayList<>();
+        for (Clase c : clases) {
+            if (c.getAsistenciaDocente()) {
+                asistidas.add(c);
+            }
+        }
+        return Collections.unmodifiableList(asistidas);
+    }
+
+    public List<Clase> getClasesPendientes() {
+        List<Clase> pendientes = new ArrayList<>();
+        for (Clase c : clases) {
+            if (!c.getAsistenciaDocente()) {
+                pendientes.add(c);
+            }
+        }
+        return Collections.unmodifiableList(pendientes);
+    }
+    
+    public void mostrarClasesAsistidas() {
+        List<Clase> asistidas = getClasesAsistidas();
+        System.out.println("Clases que dicto " + getNombreCompleto() + " :");
+        if (asistidas.isEmpty()) {
+            System.out.println("No tiene clases asistidas registradas.");
+            return;
+        }
+        for (Clase c : asistidas) {
+            c.mostrarInfo();
+            System.out.println("-------------------------");
+        }
+    }
+
+    public void mostrarClasesPendientes() {
+        List<Clase> pendientes = getClasesPendientes();
+        System.out.println("Clases pendientes de " + getNombreCompleto() +" :");
+        if (pendientes.isEmpty()) {
+            System.out.println("No tiene clases pendientes.");
+            return;
+        }
+        for (Clase c : pendientes) {
+            c.mostrarInfo();
+            System.out.println("-------------------------");
+        }
+    }
+    
+    public int horasCumplidas() {
+        int totalHoras = 0;
+        for (Clase c : clases) {
+            totalHoras = totalHoras + c.horasDictadasDocente();
+        }
+        return totalHoras;
+    }
+    
     @Override
     public void mostrarDatos() {
         super.mostrarDatos();
         System.out.println("Especialidad: " + getEspecialidad());
+        System.out.println("Horas cumplidas: " + horasCumplidas());
     }
     
     @Override
