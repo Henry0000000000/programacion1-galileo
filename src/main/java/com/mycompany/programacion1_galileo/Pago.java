@@ -8,6 +8,7 @@ public class Pago {
     private String metodoPago;
     private String estado;
     private Estudiante alumno;
+    private Evaluacion evaluacion;
     
     public Pago(int codigoPago, double pagoTotal, String fechaPago, double monto, String metodoPago, Estudiante alumno) {
         setCodigoPago(codigoPago);
@@ -70,6 +71,18 @@ public class Pago {
         return estado;
     }
 
+    public Estudiante getAlumno() {
+        return alumno;
+    }
+    
+    public Evaluacion getEvaluacion() {
+        return evaluacion;
+    }
+    
+    public boolean estaPagado() {
+        return "Pagado".equals(estado);
+    }
+    
     public void registrarPago() {
         System.out.println("Pago registrado correctamente.");
     }
@@ -79,7 +92,8 @@ public class Pago {
     }
     
     public void generarComprobante() {
-        System.out.println("=== COMPROBANTE DE PAGO ===");
+        
+        System.out.println("--- COMPROBANTE DE PAGO ---");
         System.out.println("Codigo: " + codigoPago);
         System.out.println("Fecha: " + fechaPago);
         System.out.println("Monto: S/ " + monto);
@@ -89,7 +103,22 @@ public class Pago {
     }
     
     public void confirmarPago() {
+        if (calcularSaldoPendiente() > 0) {
+            throw new IllegalStateException("Error. Aun hay un saldo pendiente de S/ " + calcularSaldoPendiente());
+        }
         estado = "Pagado";
         System.out.println("Pago confirmado.");
+    }
+    
+    public Evaluacion crearEvaluacion(String nombreEvaluacion, String tipoEvaluacion,
+                                      String fechaEvaluacion, int numeroPreguntas) {
+        if (!estaPagado()) {
+            throw new IllegalStateException("Error. No se puede dar una evaluacion sin haber pagado.");
+        }
+        if (evaluacion != null) {
+            throw new IllegalStateException("Error. Este pago ya tiene una evaluacion asociada.");
+        }
+        evaluacion = new Evaluacion(this, nombreEvaluacion, tipoEvaluacion, fechaEvaluacion, numeroPreguntas);
+        return evaluacion;
     }
 }

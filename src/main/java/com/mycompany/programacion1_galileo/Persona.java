@@ -1,18 +1,37 @@
-
 package com.mycompany.programacion1_galileo;
-
 public class Persona {
     protected String dni;
     protected String nombreCompleto;
+    protected String direccion;
+    protected String telefono;
     
     public Persona() {
         this.dni = "Sin DNI";
         this.nombreCompleto = "Sin nombres";
+        this.direccion = "Sin direccion";
+        this.telefono = "Sin telefono";
     }
     
-    public Persona(String dni, String nombreCompleto) {
+    public Persona(String dni, String nombreCompleto, String direccion, String telefono) {
         setDni(dni);
         setNombreCompleto(nombreCompleto);
+        setDireccion(direccion);
+        setTelefono(telefono);
+    }
+
+    public void setDireccion(String direccion) {
+        if (direccion != null) {
+            this.direccion = direccion;
+        } else {
+            throw new IllegalArgumentException("Error. Ingrese una direccion valida");
+        }
+    }
+
+    public void setTelefono(String telefono) {
+        if (telefono != null && telefono.length() == 9)
+            this.telefono = telefono;
+        else
+            throw new IllegalArgumentException("Error. El telefono debe tener 9 numeros y empezar con 9.");
     }
     
     public void setDni(String dni) {
@@ -39,8 +58,18 @@ public class Persona {
         return nombreCompleto;
     }
     
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+    
     public void mostrarDatos() {
-        System.out.println("Nombre completo: " + nombreCompleto);
-        System.out.println("DNI: " + dni);
+        System.out.println("Nombre completo: " + getNombreCompleto());
+        System.out.println("DNI: " + getDni());
+        System.out.println("Direccion: " + getDireccion());
+        System.out.println("Numero telefono: " + getTelefono());
     }
 }

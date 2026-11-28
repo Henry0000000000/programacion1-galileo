@@ -1,34 +1,30 @@
 package com.mycompany.programacion1_galileo;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Aula {
     private final static int CANTIDAD_SALONES = 5;
     private String codigoAula;
     private int asientos;
     private boolean proyector;
-    private boolean mantenimientoRealizado;
-    private boolean enUso;
+    private List<Clase> clases = new ArrayList<>();
     
     public Aula(){
         codigoAula = "Sin codigo.";
         asientos = 0;
         proyector = false;
-        mantenimientoRealizado = false;
-        enUso = false;
     }
     
     public Aula(String codigoAula, int asientos){
         setCodigoAula(codigoAula);
         setAsientos(asientos);
-        proyector = false;
-        mantenimientoRealizado = false;
-        enUso = false;
     }
     
-    public Aula(String codigoAula, int asientos, boolean proyector, boolean mantenimientoRelizado, boolean enUso){
+    public Aula(String codigoAula, int asientos, boolean proyector){
         setCodigoAula(codigoAula);
         setAsientos(asientos);
         this.proyector = proyector;
-        this.mantenimientoRealizado = mantenimientoRelizado;
-        this.enUso = enUso;
     }
 
     public void setCodigoAula(String codigoAula) {
@@ -56,25 +52,25 @@ public class Aula {
     public boolean getProyector() {
         return proyector;
     }
-
-    public boolean getMantenimientoRealizado() {
-        return mantenimientoRealizado;
-    }
-
-    public boolean getEnUso() {
-        return enUso;
+    
+    public List<Clase> getClases() {
+        return Collections.unmodifiableList(clases);//Lista de clases que usaran el aula
     }
     
-    public boolean ocuparAula() {
-        if (!enUso && mantenimientoRealizado) {
-            enUso = true;
-            return true;
+    public void agregarClase(Clase clase) {
+        if (clase == null) {
+            throw new IllegalArgumentException("Error, ingrese una clase valida");
         }
-        return false;
+        if (!clases.contains(clase)) {//Evita duplicados
+            clases.add(clase);
+            clase.setAula(this);
+        }
     }
     
-    public void liberarAula() {
-        enUso = false;
+    public void quitarClase(Clase clase) {
+        if (clases.remove(clase)){
+            clase.retirarAula();
+        }
     }
     
     public void implementacionProyector(){
@@ -86,10 +82,12 @@ public class Aula {
     }
     
     public void mostrarInformacion(){
-        System.out.println("Codigo de aula: " + getCodigoAula());
-        System.out.println("Asientos disponibles: " + getAsientos());
-        System.out.println("¿Tiene proyector?: " + getProyector());
-        System.out.println("¿Se ha realizado mantenimiendo?: " + getMantenimientoRealizado());
-        System.out.println("¿Esta en uso?: " + getEnUso());
+        System.out.println("Codigo de aula: " + codigoAula);
+        System.out.println("Asientos disponibles: " + asientos);
+        System.out.println("¿Tiene proyector?: " + proyector);
+        System.out.println("Clases en esta aula (" + clases.size() + "):");
+        for (Clase c : clases) {
+            System.out.println(" - " + c.getCodigoClase() + " | " + c.getDia() + " | " + c.getAsignatura());
+        }
     }
 }
