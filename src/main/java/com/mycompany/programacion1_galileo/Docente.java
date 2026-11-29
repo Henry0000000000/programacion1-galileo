@@ -8,6 +8,7 @@ public class Docente extends Persona {
     private String especialidad;
     private List<Asignatura> asignaturas = new ArrayList<>();
     private List<Clase> clases = new ArrayList<>();
+    private List<Contrato> contratos = new ArrayList<>();
     
     public Docente(){
         super();
@@ -78,7 +79,20 @@ public class Docente extends Persona {
             clase.setDocenteAsignado(this);
         }
     }
+    
+    public void agregarContrato(Contrato contrato) {
+        if (contrato == null) {
+            throw new IllegalArgumentException("Error. Ingrese un contrato valido.");
+        }
+        if (!contratos.contains(contrato)) {
+            contratos.add(contrato);
+        }
+    }
 
+    public List<Contrato> getContratos() {
+        return Collections.unmodifiableList(contratos);
+    }
+    
     public void quitarClase(Clase clase) {
         if (clases.remove(clase)) {
             clase.retirarDocente();

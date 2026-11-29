@@ -5,10 +5,11 @@ import java.util.List;
 
 public class Facultad {
     final static int cantidadFacultades = 3;
+    private static final double RECARGO_LETRAS = 50.0;
     private String nombreFacultad;
     private List<Asignatura> asignaturas = new ArrayList<>();
-    
-    public Facultad(String nombreFacultad){
+
+    public Facultad(String nombreFacultad) {
         setNombreFacultad(nombreFacultad);
     }
 
@@ -20,15 +21,35 @@ public class Facultad {
             }
         }
     }
+
     public void setNombreFacultad(String nombreFacultad) {
-        if(nombreFacultad == null)
-            throw new IllegalArgumentException("Error. Ingrese una facultad valida");
-        else
-            this.nombreFacultad = nombreFacultad;
+        if (nombreFacultad == null || nombreFacultad.trim().isEmpty()) {
+            throw new IllegalArgumentException("Error. Ingrese una facultad valida.");
+        }
+        String nombFac = nombreFacultad.trim().toLowerCase();
+        switch (nombFac) {
+            case "ingenieria":
+            case "ingeniería":
+                this.nombreFacultad = "Ingeniería";
+                break;
+            case "medicina":
+                this.nombreFacultad = "Medicina";
+                break;
+            case "letras":
+                this.nombreFacultad = "Letras";
+                break;
+            default:
+                throw new IllegalArgumentException(
+                        "Error. Facultad no valida. Solo se permite: Ingeniería, Medicina o Letras.");
+        }
     }
-    
+
     public String getNombreFacultad() {
-            return nombreFacultad;
+        return nombreFacultad;
+    }
+
+    public double getRecargo() {
+        return "Letras".equals(nombreFacultad) ? RECARGO_LETRAS : 0.0;
     }
 
     public static int getCantidadFacultades() {
@@ -43,7 +64,7 @@ public class Facultad {
             asignaturas.add(asignatura);
         }
     }
-    
+
     public boolean eliminarAsignatura(Asignatura asignatura) {
         if (asignatura == null) {
             throw new IllegalArgumentException("Error, ingrese una asignatura válida");
@@ -54,5 +75,4 @@ public class Facultad {
     public List<Asignatura> getAsignaturas() {
         return Collections.unmodifiableList(asignaturas);
     }
-    
 }

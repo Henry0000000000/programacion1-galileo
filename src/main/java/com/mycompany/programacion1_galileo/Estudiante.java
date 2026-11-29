@@ -7,26 +7,13 @@ public class Estudiante extends Persona {
     private static int contadorEstudiantes = 0;
     private String carrera;
     private Facultad facultad;
-    private boolean becado;
-    private Ciclo ciclo;
+    private Matricula matricula;
     
-    //Constructorpor defecto
-    public Estudiante() {
-        super();
-        this.becado = false;
-        this.carrera = "No asignado";
-        this.facultad = null;
-        this.ciclo = null;
-        contadorEstudiantes++;
-    }
-    
-    //Constructor parametrizado
-    public Estudiante(String dni, String nombreCompleto, String direccion, String telefono, String carrera, boolean becado, Facultad facultad, Ciclo ciclo) {
+    public Estudiante(String dni, String nombreCompleto, String direccion, String telefono, String carrera, Facultad facultad, Matricula matricula) {
         super(dni, nombreCompleto, direccion, telefono);
         setCarrera(carrera);
-        this.becado = becado;
-        this.facultad = facultad;
-        inscripcionCiclo(ciclo);
+        setFacultad(facultad);
+        this.matricula = null;
         contadorEstudiantes++;
     }
     
@@ -34,14 +21,18 @@ public class Estudiante extends Persona {
             return carrera;
     }
     
-    public boolean getBecado() {
-        return becado;
+    public Facultad getFacultad() {
+        return facultad;
+    }
+    
+    public Matricula getMatricula() {
+        return matricula;
     }
     
     public Ciclo getCiclo() {
-        return ciclo;
+        return (matricula != null) ? matricula.getCiclo() : null;
     }
-   
+    
     public void setCarrera(String carrera) {
         if (carrera != null) {
             this.carrera = carrera;
@@ -50,29 +41,46 @@ public class Estudiante extends Persona {
         }
     }
     
-    public void setBecado(boolean becado) {
-        this.becado = becado;
+    public void setFacultad(Facultad facultad) {
+        if (facultad == null) {
+            throw new IllegalArgumentException("Error, la facultad no puede ser nula.");
+        }
+        this.facultad = facultad;
     }
-
+    
+     public Matricula matricular(String codigoMatricula, Ciclo nuevoCiclo) {
+        if (nuevoCiclo == null) {
+            throw new IllegalArgumentException("Error, el ciclo no puede ser nulo.");
+        }
+        if (this.facultad == null) {
+            throw new IllegalStateException("Error, el estudiante debe tener una facultad asignada.");
+        }
+        if (this.matricula != null) {
+            Ciclo cicloAnterior = this.matricula.getCiclo();
+            this.matricula = null;
+            cicloAnterior.quitarEstudiante(this);
+        }
+        this.matricula = new Matricula(codigoMatricula, this, nuevoCiclo);
+        nuevoCiclo.agregarEstudianteInterno(this);
+        return this.matricula;
+    }
+     
     public void inscripcionCiclo(Ciclo nuevoCiclo) {
         if (nuevoCiclo == null) {
-        throw new IllegalArgumentException("Error, el ciclo no puede ser nulo");
+            throw new IllegalArgumentException("Error, el ciclo no puede ser nulo.");
         }
-        if (this.ciclo != nuevoCiclo) {
-            if (this.ciclo != null) {
-                this.ciclo.quitarEstudiante(this);
-            }
-            this.ciclo = nuevoCiclo;
-            nuevoCiclo.agregarEstudiante(this); 
+        if (getCiclo() != nuevoCiclo) {
+            String codigoAuto = "MAT-" + String.format("%04d", ++contadorEstudiantes);
+            matricular(codigoAuto, nuevoCiclo);
         }
     }
     
-    public void aplicarBeca(){
-        becado = true;
-    }
-    
-    public void retirarBeca(){
-        becado = false;
+    public void retirarse() {
+        if (this.matricula != null) {
+            Ciclo cicloAnt = this.matricula.getCiclo();
+            this.matricula = null;
+            cicloAnt.quitarEstudiante(this);
+        }
     }
     
     public static int getContadorEstudiantes() {
@@ -83,6 +91,5 @@ public class Estudiante extends Persona {
     public void mostrarDatos() {
         super.mostrarDatos();
         System.out.println("Carrera a la cual postula: " + getCarrera());
-        System.out.println("El estudiante es becado?: " + getBecado());
     }
 }
