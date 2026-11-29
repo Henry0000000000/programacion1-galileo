@@ -14,7 +14,7 @@ public class Matricula {
 
     Matricula(String codigoMatricula, Estudiante estudiante, Ciclo ciclo) {
         if (codigoMatricula == null || codigoMatricula.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error. Ingrese un codigo de matricula valido.");
+            throw new IllegalArgumentException("Error. Ingrese un codigo de matricula valido.");    
         }
         if (estudiante == null) {
             throw new IllegalArgumentException("Error. El estudiante no puede ser nulo.");
@@ -73,7 +73,31 @@ public class Matricula {
     public List<Pago> getPagos() {
         return Collections.unmodifiableList(pagos);
     }
-
+    
+    public static List<Estudiante> estudiantesMatriculados(Ciclo ciclo, Facultad facultad) {
+        List<Estudiante> matriculados = new ArrayList<>();
+        if (ciclo != null && facultad != null) {
+            for (Estudiante e : ciclo.getEstudiantes()) {
+                if (e.getFacultad() != null && e.getFacultad().equals(facultad)) {
+                    matriculados.add(e);
+                }
+            }
+        }
+        return matriculados;
+    }
+    
+    public static List<Estudiante> estudiantesMatriculados(Ciclo ciclo, Asignatura asignatura) {
+        List<Estudiante> matriculados = new ArrayList<>();
+        if (ciclo != null && asignatura != null) {
+            for (Estudiante e : ciclo.getEstudiantes()) {
+                if (e.getFacultad() != null && e.getFacultad().getAsignaturas().contains(asignatura)) {
+                    matriculados.add(e);
+                }
+            }
+        }
+        return matriculados;
+    }
+    
     public void mostrarDatos() {
         System.out.println("--- MATRÍCULA ---");
         System.out.println("Código: " + codigoMatricula);

@@ -2,6 +2,10 @@ package com.mycompany.programacion1_galileo;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Clase {
     private String codigoClase;
     private LocalTime horaInicio;
@@ -16,6 +20,7 @@ public class Clase {
     private boolean asistenciaDocente;
     private LocalTime horaLlegada;
     private LocalTime horaSalida;
+    private List<Estudiante> estudiantesAusentes;
         
     public Clase(String codigoClase, Ciclo ciclo){
         setCodigoClase(codigoClase);
@@ -249,6 +254,31 @@ public class Clase {
             return 0;
         }
         return (int)Duration.between(horaLlegada, horaSalida).plusMinutes(15).toHours();
+    }
+    
+    public void registrarInasistenciaEstudiante(Estudiante estudiante) {
+        if (estudiante == null) {
+            throw new IllegalArgumentException("Error. Ingrese un estudiante válido.");
+        }
+        if (ciclo == null || asignatura == null || 
+            !Matricula.estudiantesMatriculados(ciclo, asignatura).contains(estudiante)) {
+            throw new IllegalArgumentException("El estudiante no pertenece a la facultad/ciclo de esta clase.");
+        }
+        if (!estudiantesAusentes.contains(estudiante)) {
+            estudiantesAusentes.add(estudiante);
+        }
+    }
+
+    public List<Estudiante> getEstudiantesAsistentes() {
+        List<Estudiante> asistentes = new ArrayList<>();
+        if (ciclo != null && asignatura != null) {
+            for (Estudiante e : Matricula.estudiantesMatriculados(ciclo, asignatura)) {
+                if (!estudiantesAusentes.contains(e)) {
+                    asistentes.add(e);
+                }
+            }
+        }
+        return Collections.unmodifiableList(asistentes);
     }
     
     public void mostrarInfo() {
