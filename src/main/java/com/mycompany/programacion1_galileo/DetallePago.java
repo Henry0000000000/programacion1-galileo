@@ -48,6 +48,5 @@ public class DetallePago {
 
     @Override
     public String toString() {
-        return String.format("Cuota #%d" + numeroCuota + " | Abonado: S/ %.2f" + montoAbonado + " | Fecha: %s" + fechaPago +"| Método: %s" + metodoPago);
-    }
+        return String.format("Cuota #%d | Abonado: S/ %.2f | Fecha: %s | Método: %s", numeroCuota, montoAbonado, fechaPago, metodoPago);    }
 }

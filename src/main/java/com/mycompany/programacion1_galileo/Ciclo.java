@@ -16,7 +16,7 @@ public class Ciclo {
     private final double costo; // Costo inmutable por ciclo
     private String turno;
     private List<Clase> clases = new ArrayList<>();
-    private List<Estudiante> estudiantes = new ArrayList<>();
+    private List<Matricula> matriculas = new ArrayList<>();
 
     public Ciclo(String nombreCiclo, String turno) {
         setNombreCiclo(nombreCiclo);
@@ -35,7 +35,7 @@ public class Ciclo {
         if (nombreCiclo == null || nombreCiclo.trim().isEmpty()) {
             throw new IllegalArgumentException("Error, ingrese un nombre de ciclo valido.");
         }
-        String nombCiclo = nombreCiclo.trim().toLowerCase();
+        String nombCiclo = nombreCiclo.trim().toUpperCase();
         switch (nombCiclo) {
             case "BASICO_I":
                 this.nombreCiclo = "Básico_I";
@@ -57,13 +57,13 @@ public class Ciclo {
 
     private double determinarCosto(String nombreCiclo) {
         switch (nombreCiclo) {
-            case "BASICO_I":
+            case "Básico_I":
                 return COSTO_BASICO_1;
-            case "BASICO_II":
+            case "Básico_II":
                 return COSTO_BASICO_2;
-            case "INTERMEDIO":
+            case "Intermedio":
                 return COSTO_INTERMEDIO;
-            case "AVANZADO":
+            case "Avanzado":
                 return COSTO_AVANZADO;
             default:
                 throw new IllegalArgumentException("Error, ciclo sin costo definido.");
@@ -135,33 +135,21 @@ public class Ciclo {
         clase.setDocenteAsignado(docente);
         clase.setAula(aula);
     }
-
-    void agregarEstudianteInterno(Estudiante estudiante) {
-        if (estudiante != null && !estudiantes.contains(estudiante)) {
-            estudiantes.add(estudiante);
+    
+    public void agregarMatricula(Matricula mat) {
+        if (mat != null && !this.matriculas.contains(mat)) {
+            this.matriculas.add(mat);
+        }
+    }
+    
+    public void quitarMatricula(Matricula mat) {
+        if (mat != null) {
+            this.matriculas.remove(mat);
         }
     }
 
-    public void agregarEstudiante(Estudiante estudiante) {
-        if (estudiante == null) {
-            throw new IllegalArgumentException("Error, el estudiante no puede ser nulo.");
-        }
-        if (estudiante.getCiclo() != this) {
-            estudiante.inscripcionCiclo(this);
-        } else {
-            agregarEstudianteInterno(estudiante);
-        }
+    public List<Matricula> getMatriculas() {
+        return matriculas;
     }
-
-    public void quitarEstudiante(Estudiante estudiante) {
-        if (estudiante != null && estudiantes.remove(estudiante)) {
-            if (estudiante.getCiclo() == this) {
-                estudiante.retirarse();
-            }
-        }
-    }
-
-    public List<Estudiante> getEstudiantes() {
-        return Collections.unmodifiableList(estudiantes);
-    }
+    
 }

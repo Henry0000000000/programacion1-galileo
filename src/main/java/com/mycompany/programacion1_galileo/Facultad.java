@@ -75,4 +75,28 @@ public class Facultad {
     public List<Asignatura> getAsignaturas() {
         return Collections.unmodifiableList(asignaturas);
     }
+    
+    public void mostrarNombreAsignaturas(){
+        if (asignaturas.isEmpty()) {
+            System.out.println("No tiene asignaturas.");
+            return;
+        }
+        for (int i = 0; i < asignaturas.size(); i++) {
+            System.out.print(asignaturas.get(i).getNombreAsignatura());
+            System.out.print("-");
+        }
+    } 
+    
+    public void mostrarAsignaturas(){
+        System.out.println("Las asignaturas que lleva esta facultad son:");
+        System.out.println("--------------------------------------");
+        if (asignaturas.isEmpty()) {
+            System.out.println("No tiene asignaturas.");
+            return;
+        }
+        for (Asignatura a : asignaturas) {
+            a.mostrarInfo();
+            System.out.println("--------------------------------------");
+        }
+    } 
 }

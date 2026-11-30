@@ -129,6 +129,5 @@ public class Detalle_Evaluacion {
         System.out.println("Numero de malas: " + malas);
         System.out.println("Numero de vacios: " + vacios);
         System.out.println("Hora de Evaluacion: " + horaEvaluacion);
-        System.out.println("Ciclo asignado: " + (ciclo != null ? ciclo.getNombreCiclo() : "Aun sin determinar"));
     }
 }

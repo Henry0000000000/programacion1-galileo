@@ -78,6 +78,11 @@ public class Asignatura {
         ciclos.remove(ciclo);
     }
     
+    public void mostrarInfo(){
+        System.out.println("Nombre asignatura: " + getNombreAsignatura());
+        System.out.println("Horas Semanales que se dicta: "+ getHorasSemanales());
+    }
+    
     @Override
     public String toString() {
         return nombreAsignatura + " (" + horasSemanales + " hrs)";

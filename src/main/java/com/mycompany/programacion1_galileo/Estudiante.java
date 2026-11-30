@@ -9,6 +9,14 @@ public class Estudiante extends Persona {
     private Facultad facultad;
     private Matricula matricula;
     
+    public Estudiante(String dni, String nombreCompleto, String direccion, String telefono, String carrera, Facultad facultad) {
+        super(dni, nombreCompleto, direccion, telefono);
+        setCarrera(carrera);
+        setFacultad(facultad);
+        this.matricula = null;
+        contadorEstudiantes++;
+    }
+    
     public Estudiante(String dni, String nombreCompleto, String direccion, String telefono, String carrera, Facultad facultad, Matricula matricula) {
         super(dni, nombreCompleto, direccion, telefono);
         setCarrera(carrera);
@@ -48,7 +56,7 @@ public class Estudiante extends Persona {
         this.facultad = facultad;
     }
     
-     public Matricula matricular(String codigoMatricula, Ciclo nuevoCiclo) {
+     public void matricular(String codigoMatricula, Ciclo nuevoCiclo) {
         if (nuevoCiclo == null) {
             throw new IllegalArgumentException("Error, el ciclo no puede ser nulo.");
         }
@@ -56,14 +64,10 @@ public class Estudiante extends Persona {
             throw new IllegalStateException("Error, el estudiante debe tener una facultad asignada.");
         }
         if (this.matricula != null) {
-            Ciclo cicloAnterior = this.matricula.getCiclo();
-            this.matricula = null;
-            cicloAnterior.quitarEstudiante(this);
+            retirarse();
         }
         this.matricula = new Matricula(codigoMatricula, this, nuevoCiclo);
-        nuevoCiclo.agregarEstudianteInterno(this);
-        return this.matricula;
-    }
+        }
      
     public void inscripcionCiclo(Ciclo nuevoCiclo) {
         if (nuevoCiclo == null) {
@@ -77,9 +81,12 @@ public class Estudiante extends Persona {
     
     public void retirarse() {
         if (this.matricula != null) {
-            Ciclo cicloAnt = this.matricula.getCiclo();
+            Matricula matAnterior = this.matricula;
+            Ciclo cicloAnt = matAnterior.getCiclo();
             this.matricula = null;
-            cicloAnt.quitarEstudiante(this);
+            if (cicloAnt != null) {
+                cicloAnt.quitarMatricula(matAnterior);
+            }
         }
     }
     
@@ -91,5 +98,9 @@ public class Estudiante extends Persona {
     public void mostrarDatos() {
         super.mostrarDatos();
         System.out.println("Carrera a la cual postula: " + getCarrera());
+        System.out.println("Facultad de la carrera: " + facultad.getNombreFacultad());
+        System.out.println("Ciclo matriculado: " + getCiclo().getNombreCiclo());
+        System.out.println("Asignatura que lleva: ");
+        facultad.mostrarNombreAsignaturas();
     }
 }

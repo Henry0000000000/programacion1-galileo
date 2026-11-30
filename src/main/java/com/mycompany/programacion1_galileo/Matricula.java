@@ -22,6 +22,7 @@ public class Matricula {
         if (ciclo == null) {
             throw new IllegalArgumentException("Error. El ciclo no puede ser nulo.");
         }
+        ciclo.agregarMatricula(this);
         if (estudiante.getFacultad() == null) {
             throw new IllegalStateException("Error. El estudiante debe tener una facultad asignada.");
         }
@@ -77,9 +78,9 @@ public class Matricula {
     public static List<Estudiante> estudiantesMatriculados(Ciclo ciclo, Facultad facultad) {
         List<Estudiante> matriculados = new ArrayList<>();
         if (ciclo != null && facultad != null) {
-            for (Estudiante e : ciclo.getEstudiantes()) {
-                if (e.getFacultad() != null && e.getFacultad().equals(facultad)) {
-                    matriculados.add(e);
+            for (Matricula m : ciclo.getMatriculas()) {
+                if (m.getEstudiante() != null && m.getEstudiante().getFacultad() != null && m.getEstudiante().getFacultad().equals(facultad)) {
+                    matriculados.add(m.getEstudiante());
                 }
             }
         }
@@ -89,9 +90,9 @@ public class Matricula {
     public static List<Estudiante> estudiantesMatriculados(Ciclo ciclo, Asignatura asignatura) {
         List<Estudiante> matriculados = new ArrayList<>();
         if (ciclo != null && asignatura != null) {
-            for (Estudiante e : ciclo.getEstudiantes()) {
-                if (e.getFacultad() != null && e.getFacultad().getAsignaturas().contains(asignatura)) {
-                    matriculados.add(e);
+            for (Matricula m : ciclo.getMatriculas()) {
+                if (m.getEstudiante() != null && m.getEstudiante().getFacultad() != null && m.getEstudiante().getFacultad().getAsignaturas().contains(asignatura)) {
+                    matriculados.add(m.getEstudiante());
                 }
             }
         }

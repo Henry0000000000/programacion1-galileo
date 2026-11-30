@@ -257,8 +257,8 @@ public class Pago {
         }
         
         System.out.println("Modalidad: " + textoModalidad);
-        System.out.printf("Pago total: S/ %.2f" + pagoTotal + " | Abonado: S/ %.2f" + getMontoAbonadoTotal() + " | Saldo: S/ %.2f%n" + calcularSaldoPendiente());
-        System.out.println("Estado: " + estado);
+        System.out.printf("Pago total: S/ %.2f | Abonado: S/ %.2f | Saldo: S/ %.2f%n",
+        pagoTotal, getMontoAbonadoTotal(), calcularSaldoPendiente());        System.out.println("Estado: " + estado);
         for (DetallePago d : detalles) {
             System.out.println("  - " + d);
         }
