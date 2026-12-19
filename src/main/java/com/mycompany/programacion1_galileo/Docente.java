@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Docente extends Persona {
+public class Docente extends Persona implements Asistible, Contratable {
     private static int contadorDocentes = 0;
     private String especialidad;
     private List<Asignatura> asignaturas = new ArrayList<>();
@@ -80,6 +80,7 @@ public class Docente extends Persona {
         }
     }
     
+    @Override
     public void agregarContrato(Contrato contrato) {
         if (contrato == null) {
             throw new IllegalArgumentException("Error. Ingrese un contrato valido.");
@@ -88,7 +89,8 @@ public class Docente extends Persona {
             contratos.add(contrato);
         }
     }
-
+    
+    @Override
     public List<Contrato> getContratos() {
         return Collections.unmodifiableList(contratos);
     }
@@ -123,6 +125,7 @@ public class Docente extends Persona {
         return Collections.unmodifiableList(pendientes);
     }
     
+    @Override
     public void mostrarClasesAsistidas() {
         List<Clase> asistidas = getClasesAsistidas();
         System.out.println("Clases que dicto " + getNombreCompleto() + " :");
@@ -149,12 +152,27 @@ public class Docente extends Persona {
         }
     }
     
+    @Override
     public int horasCumplidas() {
         int totalHoras = 0;
         for (Clase c : clases) {
             totalHoras = totalHoras + c.horasDictadasDocente();
         }
         return totalHoras;
+    }
+    
+    @Override
+    public String getRol() {
+        return "Docente";
+    }
+    
+    @Override
+    public double calcularMontoTotal() {
+        double total = 0;
+        for (Contrato c : contratos) {
+            total += c.calcularMontoAPagar();
+        }
+        return total;
     }
     
     @Override

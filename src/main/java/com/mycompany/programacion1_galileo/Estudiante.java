@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Estudiante extends Persona {
+public class Estudiante extends Persona implements Matriculable {
     private static int contadorEstudiantes = 0;
     private String carrera;
     private Facultad facultad;
@@ -21,7 +21,7 @@ public class Estudiante extends Persona {
         super(dni, nombreCompleto, direccion, telefono);
         setCarrera(carrera);
         setFacultad(facultad);
-        this.matricula = null;
+        this.matricula = matricula;
         contadorEstudiantes++;
     }
     
@@ -33,6 +33,7 @@ public class Estudiante extends Persona {
         return facultad;
     }
     
+    @Override
     public Matricula getMatricula() {
         return matricula;
     }
@@ -56,6 +57,7 @@ public class Estudiante extends Persona {
         this.facultad = facultad;
     }
     
+    @Override
      public void matricular(String codigoMatricula, Ciclo nuevoCiclo) {
         if (nuevoCiclo == null) {
             throw new IllegalArgumentException("Error, el ciclo no puede ser nulo.");
@@ -79,6 +81,7 @@ public class Estudiante extends Persona {
         }
     }
     
+    @Override
     public void retirarse() {
         if (this.matricula != null) {
             Matricula matAnterior = this.matricula;
@@ -93,14 +96,25 @@ public class Estudiante extends Persona {
     public static int getContadorEstudiantes() {
         return contadorEstudiantes;
     }
+    
+    @Override
+    public String getRol() {
+        return "Estudiante";
+    }
+    
+    @Override
+    public double calcularMontoTotal() {
+        return (matricula !=null) ? matricula.getPagoTotal() : 0.0;
+    }
 
     @Override
     public void mostrarDatos() {
         super.mostrarDatos();
         System.out.println("Carrera a la cual postula: " + getCarrera());
         System.out.println("Facultad de la carrera: " + facultad.getNombreFacultad());
-        System.out.println("Ciclo matriculado: " + getCiclo().getNombreCiclo());
+        System.out.println("Ciclo matriculado: " + (getCiclo() != null ? getCiclo().getNombreCiclo() : "Sin matricula"));
         System.out.println("Asignatura que lleva: ");
         facultad.mostrarNombreAsignaturas();
+        System.out.println();
     }
 }

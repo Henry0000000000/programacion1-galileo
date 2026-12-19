@@ -13,11 +13,13 @@ public class Programacion1_Galileo {
         Asignatura a6 = new Asignatura("Aritmetica", 3);
         Asignatura a7 = new Asignatura("Fisica", 3);
         Asignatura a8 = new Asignatura("Quimica", 2);
+        
         Facultad f1 = new Facultad("Ingenieria", a1, a2, a3, a4, a5, a6, a7, a8);
+        
         Estudiante e1 = new Estudiante("61171561", "Romero Diaz Yonathan", "Chimbote-2deMayo", "991310343", "Sistemas", f1);
         e1.matricular("C-39", c1);
         
-        Evaluacion ev1 = new Evaluacion("EV-021", "Simulacro", LocalDate.of(2026, 12, 15), 20, 2);
+        Evaluacion ev1 = new Evaluacion("EV-021", "Simulacro", LocalDate.of(2026, 12, 30), 20, 2);
         Detalle_Evaluacion d1 = new Detalle_Evaluacion("Simulacro", 15, 3, LocalTime.of(9, 30), ev1, e1);
         
         Pago pagoMat1 = new Pago(1001, e1.getMatricula(), "Yape");

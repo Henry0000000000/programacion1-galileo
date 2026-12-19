@@ -1,5 +1,6 @@
 package com.mycompany.programacion1_galileo;
-public class Persona {
+
+public abstract class Persona implements Mostrable {
     protected String dni;
     protected String nombreCompleto;
     protected String direccion;
@@ -66,7 +67,12 @@ public class Persona {
         return telefono;
     }
     
+    public abstract String getRol();
+    public abstract double calcularMontoTotal();
+    
+    @Override
     public void mostrarDatos() {
+        System.out.println("Rol: " + getRol());
         System.out.println("Nombre completo: " + getNombreCompleto());
         System.out.println("DNI: " + getDni());
         System.out.println("Direccion: " + getDireccion());
