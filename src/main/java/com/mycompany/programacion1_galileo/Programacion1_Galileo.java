@@ -1,6 +1,10 @@
 package com.mycompany.programacion1_galileo;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 public class Programacion1_Galileo {
 
     public static void main(String[] args) {
@@ -27,15 +31,79 @@ public class Programacion1_Galileo {
         
         Aula au1 = new Aula("AU-02", 40, true);
         
-        Docente do1 = new Docente("45896321", "Carlos Mendoza Ruiz", "Av. Pardo 450", "987654321", "Matemáticas y Física");
+        Docente do1 = new Docente("45896321", "Carlos Mendoza Ruiz", "Av. Pardo 450", "987654321", "Matematicas y Fisica");
         do1.agregarAsignatura(a1);
         do1.agregarAsignatura(a7);
         
         c1.programarClase(1, LocalTime.of(14, 0), 3, "Lunes", a1, do1, au1);
-        c1.programarClase(2, LocalTime.of(17, 0), 2, "Miércoles", a7, do1, au1);
+        c1.programarClase(2, LocalTime.of(17, 0), 2, "Miercoles", a7, do1, au1);
         
         c1.getClase(1).mostrarInfo();
         System.out.println("-------------------------------------");
         c1.getClase(2).mostrarInfo();
+        System.out.println("-------------------------------------");
+        
+        System.out.println("--- UPCASTING ---");
+        Persona personaEstudiante = e1;
+        Persona personaDocente = do1;
+        Mostrable mostrableEstudiante = e1;
+        Mostrable mostrableDocente = do1;
+        Matriculable matriculable = e1;
+        Asistible asistible = do1;
+        Contratable contratable = do1;
+        
+        List<Persona> personas = new ArrayList<>();
+        personas.add(personaEstudiante);
+        personas.add(personaDocente);
+        
+        for (Persona p : personas){
+            System.out.println("Rol (polimorfismo): " + p.getRol());
+            p.mostrarConSeparador();
+        }
+        
+        System.out.println("Matrícula via Matriculable: " + (matriculable.getMatricula() != null ? matriculable.getMatricula().getCodigoMatricula() : "Sin matricula"));
+        System.out.println("Horas via Asistible: " + asistible.horasCumplidas());
+        System.out.println("Contratos via Contratable: " + contratable.getContratos().size());
+        System.out.println("-------------------------------------");
+
+        System.out.println("--- DOWNCASTING SEGURO ---");
+        for (Persona p : personas) {
+            if (p instanceof Estudiante estudiante) {
+                System.out.println("Downcasting a Estudiante: " + estudiante.getNombreCompleto());
+                System.out.println("Carrera: " + estudiante.getCarrera());
+                System.out.println("Facultad: " + estudiante.getFacultad().getNombreFacultad());
+                System.out.println("Ciclo: " + (estudiante.getCiclo() != null ? estudiante.getCiclo().getNombreCiclo() : "Sin matricula"));
+            } else if (p instanceof Docente docente) {
+                System.out.println("Downcasting a Docente: " + docente.getNombreCompleto());
+                System.out.println("Especialidad: " + docente.getEspecialidad());
+                docente.mostrarAsignaturasDocente();
+                System.out.println("Clases programadas: " + docente.getClases().size());
+            } else {
+                System.out.println("La persona no es Estudiante ni Docente.");
+            }
+            System.out.println("-------------------------------------");
+        }
+
+        if (personaDocente instanceof Estudiante) {
+            System.out.println("El docente es un estudiante.");
+        } else {
+            System.out.println("Downcasting evitado: el docente no puede convertirse en Estudiante.");
+        }
+
+        if (mostrableEstudiante instanceof Persona persona && persona instanceof Estudiante estudiante) {
+            System.out.println("Desde Mostrable se recupero al estudiante: " + estudiante.getNombreCompleto());
+        }
+
+        if (mostrableDocente instanceof Docente docente) {
+            System.out.println("Desde Mostrable se recupero al docente: " + docente.getNombreCompleto());
+            for (Clase clase : docente.getClases()) {
+                System.out.println("Clase: " + clase.getCodigoClase() + " - " + clase.getDia());
+            }
+        }
+
+        if (asistible instanceof Docente docente) {
+            System.out.println("Desde Asistible se recupero al docente: " + docente.getNombreCompleto());
+        }
     }
 }
+
